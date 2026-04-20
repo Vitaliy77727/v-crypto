@@ -1,0 +1,568 @@
+/* === CSS Переменные (темы) === */
+:root {
+  /* Светлая тема (по умолчанию) */
+  --bg-color: #f8fafc;
+  --surface-color: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+  --accent-color: #3b82f6;
+  --accent-hover: #2563eb;
+  --positive: #10b981;
+  --negative: #ef4444;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --modal-overlay: rgba(0, 0, 0, 0.5);
+  --input-bg: #ffffff;
+  --chart-bg: #ffffff;
+}
+
+body.theme-dark {
+  --bg-color: #0f172a;
+  --surface-color: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --accent-color: #3b82f6;
+  --accent-hover: #60a5fa;
+  --positive: #34d399;
+  --negative: #f87171;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+  --modal-overlay: rgba(0, 0, 0, 0.7);
+  --input-bg: #0f172a;
+  --chart-bg: #1e293b;
+}
+
+/* === Базовые стили === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+  transition: background-color 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+/* Импорт шрифта Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.app-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* === Header === */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.logo i {
+  font-size: 2rem;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 2rem;
+  padding: 0.5rem 1rem;
+  box-shadow: var(--shadow);
+}
+
+.search-wrapper i {
+  color: var(--text-secondary);
+  margin-right: 0.5rem;
+}
+
+.search-wrapper input {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  outline: none;
+  font-size: 0.95rem;
+  width: 200px;
+}
+
+.language-selector {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--surface-color);
+  padding: 0.25rem;
+  border-radius: 2rem;
+  border: 1px solid var(--border-color);
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.3rem 0.6rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lang-btn.active {
+  background: var(--accent-color);
+  color: white;
+}
+
+.theme-toggle {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--accent-color);
+  color: white;
+}
+
+.btn-primary {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+/* === Dashboard === */
+.coin-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.coin-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.coin-stats {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+#coinPrice {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+#coinChange24h {
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 2rem;
+}
+
+.positive-change {
+  color: var(--positive);
+  background: color-mix(in srgb, var(--positive) 15%, transparent);
+}
+
+.negative-change {
+  color: var(--negative);
+  background: color-mix(in srgb, var(--negative) 15%, transparent);
+}
+
+/* === График (исправленная версия) === */
+.chart-container {
+  background: var(--surface-color);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+  /* Ограничиваем высоту и не даём растягиваться */
+  max-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Фиксированная высота для canvas */
+.chart-container canvas {
+  width: 100% !important;
+  height: 300px !important;
+  max-height: 350px;
+}
+
+.chart-period-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.period-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.4rem 0.8rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.period-btn.active {
+  background: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+}
+
+.chart-error {
+  text-align: center;
+  padding: 2rem;
+  color: var(--negative);
+  font-weight: 500;
+}
+
+/* === Калькулятор === */
+.calculator-section {
+  background: var(--surface-color);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+.calculator-section h3 {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.calculator-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  padding: 0.3rem 0.5rem;
+  flex: 1 1 200px;
+}
+
+.input-group label {
+  position: absolute;
+  top: -1.5rem;
+  left: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.input-group input,
+.input-group select {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  padding: 0.5rem;
+  font-size: 1.1rem;
+  outline: none;
+  width: 100%;
+}
+
+.input-group select {
+  cursor: pointer;
+  width: auto;
+  min-width: 85px;
+}
+
+.input-group span {
+  padding: 0 0.5rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.swap-icon {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+}
+
+.current-rate {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+/* === Вкладки === */
+.tabs-container {
+  background: var(--surface-color);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-color) 95%, black);
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 3px solid transparent;
+}
+
+.tab-btn.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+.tab-content {
+  padding: 1.5rem;
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.metric {
+  background: var(--bg-color);
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color);
+}
+
+.metric span:first-child {
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.metric span:last-child {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* === Модальное окно === */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--modal-overlay);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: var(--surface-color);
+  margin: 5% auto;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+  border: 1px solid var(--border-color);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 1.5rem 1.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+  font-size: 1.5rem;
+}
+
+.close-modal {
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.modal-search {
+  padding: 1rem 1.5rem;
+}
+
+.modal-search input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+}
+
+.modal-body {
+  padding: 0 1.5rem 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.currency-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.currency-item:hover {
+  background: color-mix(in srgb, var(--accent-color) 10%, transparent);
+}
+
+.currency-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.currency-name {
+  font-weight: 600;
+}
+
+.currency-symbol {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.currency-price-info {
+  text-align: right;
+}
+
+.price-usd {
+  font-weight: 500;
+}
+
+.change-24h {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Спиннер */
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--modal-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--border-color);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .app-wrapper { padding: 1rem; }
+  .header { flex-direction: column; align-items: stretch; }
+  .header-controls { justify-content: space-between; }
+  .search-wrapper input { width: 140px; }
+  .coin-header h1 { font-size: 1.5rem; }
+  #coinPrice { font-size: 1.4rem; }
+  .calculator-row { flex-direction: column; }
+  .input-group { width: 100%; }
+  .chart-period-selector { justify-content: center; }
+  .period-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+}
